@@ -26,6 +26,14 @@ bash deploy.sh
 
 rsync 到阿里云 ECS 的 `/var/www/neko-projects`，nginx 以 `default_server` 提供静态服务。
 
+## 自动更新
+
+项目墙每天 **09:00（北京时间）** 在阿里云 ECS 上自动重建，本机无需开机：
+
+- 脚本部署在 ECS 的 `/opt/neko-wall/`
+- crontab：`0 9 * * * cd /opt/neko-wall && /usr/bin/python3 gen.py --out /var/www/neko-projects --previews _previews >> /var/log/neko-wall.log 2>&1`
+- 新增封面图后，从本机同步过去：`rsync -az ~/work/projects/_previews/ root@139.224.247.100:/opt/neko-wall/_previews/`
+
 ## 目录
 
 | 文件 | 说明 |
