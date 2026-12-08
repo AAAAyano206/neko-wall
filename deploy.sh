@@ -7,5 +7,5 @@ HOST=root@139.224.247.100
 DEST=/var/www/neko-projects
 
 python3 gen.py --out build
-rsync -az --delete build/ "$HOST:$DEST/"
+rsync -az --delete --exclude=reports build/ "$HOST:$DEST/"
 echo "已部署: http://139.224.247.100/"

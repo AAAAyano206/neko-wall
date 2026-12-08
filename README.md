@@ -34,6 +34,16 @@ rsync 到阿里云 ECS 的 `/var/www/neko-projects`，nginx 以 `default_server`
 - crontab：`0 9 * * * cd /opt/neko-wall && /usr/bin/python3 gen.py --out /var/www/neko-projects --previews _previews >> /var/log/neko-wall.log 2>&1`
 - 新增封面图后，从本机同步过去：`rsync -az ~/work/projects/_previews/ root@139.224.247.100:/opt/neko-wall/_previews/`
 
+## 每日巡检
+
+`patrol.py` 每天 **08:30** 在 ECS 上跑，生成 <http://139.224.247.100/reports/>：
+
+- 每个仓库的最新 CI 结论
+- 最后更新时间、≥30 天未动的仓库
+- 异常优先排序（CI 失败 > 久未更新）
+
+需要 ECS 的 `/opt/neko-wall/pat` 放一个**只读** fine-grained token（Actions / Metadata Read-only），脚本从文件读取，不落日志。
+
 ## 目录
 
 | 文件 | 说明 |
