@@ -1,0 +1,24 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 生成冒烟测试
+        run: |
+          python3 gen.py --repos tests/fixture.json --out /tmp/out --previews tests/previews
+          test -f /tmp/out/index.html
+          grep -q "项目墙" /tmp/out/index.html
+          grep -q "demo-a" /tmp/out/index.html
+          grep -q "演示项目 A" /tmp/out/index.html
+          ! grep -q "profile repo" /tmp/out/index.html
+          echo "OK: $(grep -c 'class="card"' /tmp/out/index.html) 张卡片"

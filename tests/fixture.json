@@ -1,0 +1,29 @@
+[
+  {
+    "name": "demo-a",
+    "description": "演示项目 A：有描述、有语言",
+    "language": "Python",
+    "stargazers_count": 3,
+    "updated_at": "2026-12-01T00:00:00Z",
+    "html_url": "https://github.com/AAAAyano206/demo-a",
+    "archived": false
+  },
+  {
+    "name": "demo-b",
+    "description": null,
+    "language": null,
+    "stargazers_count": 0,
+    "updated_at": "2026-11-01T00:00:00Z",
+    "html_url": "https://github.com/AAAAyano206/demo-b",
+    "archived": false
+  },
+  {
+    "name": "AAAAyano206",
+    "description": "profile repo，应被过滤",
+    "language": null,
+    "stargazers_count": 0,
+    "updated_at": "2026-10-01T00:00:00Z",
+    "html_url": "https://github.com/AAAAyano206/AAAAyano206",
+    "archived": false
+  }
+]

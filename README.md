@@ -1,0 +1,35 @@
+# neko-wall
+
+**AAAAyano206 的项目墙**：把 GitHub 上的仓库聚合成一个静态页面，深色卡片、封面图、搜索过滤。
+
+线上：<http://139.224.247.100/>
+
+## 生成
+
+```bash
+python3 gen.py --out build
+```
+
+默认从 GitHub API 拉仓库列表；封面图自动从 `~/work/projects/_previews/` 匹配（`<repo>.png`、`<repo>-card.png`、`<repo>-preview.png`、`<repo>-prod.png`，兜底 `<repo>-*.png`）。没有封面的仓库用渐变色 + 首字母占位。
+
+离线模式（用本地 JSON）：
+
+```bash
+python3 gen.py --repos repos.json --out build
+```
+
+## 部署
+
+```bash
+bash deploy.sh
+```
+
+rsync 到阿里云 ECS 的 `/var/www/neko-projects`，nginx 以 `default_server` 提供静态服务。
+
+## 目录
+
+| 文件 | 说明 |
+|---|---|
+| `gen.py` | 拉数据 + 生成 `index.html` |
+| `deploy.sh` | 生成并 rsync 到 ECS |
+| `screenshot.png` | 页面预览 |
